@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une invitation pour Alexa ❤️</title>
+<style>
+:root{--wine:#6f1028;--gold:#e8c47a;--cream:#fff5e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at top,#481321,#120910 70%);font-family:Georgia,serif;color:var(--cream);overflow-x:hidden}
+.card{width:min(100%,560px);position:relative;text-align:center;padding:42px 28px;border:1px solid rgba(232,196,122,.65);border-radius:26px;background:linear-gradient(145deg,rgba(105,20,43,.92),rgba(24,9,17,.97));box-shadow:0 25px 80px #0009;overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:28px;opacity:.65}
+.card:before{top:18px;left:22px}.card:after{bottom:18px;right:22px}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(38px,9vw,58px);font-weight:normal;margin:16px 0 4px;color:#f9dfac}
+.name{font-size:32px;font-style:italic;margin:8px 0 22px}
+.rose{font-size:42px;margin:8px}
+.message{font-size:18px;line-height:1.65;max-width:420px;margin:0 auto 24px}
+.details{border-top:1px solid #d8b56b66;border-bottom:1px solid #d8b56b66;padding:18px 8px;margin:24px 0;line-height:1.8}
+.details strong{color:var(--gold);font-weight:normal}
+.question{font-size:23px;color:#f9dfac;margin:25px 0 18px}
+.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;min-height:54px}
+button{border:0;border-radius:999px;padding:14px 28px;font-size:16px;cursor:pointer;transition:.2s}
+#yes{background:linear-gradient(135deg,#f4d894,#c99a4b);color:#35101b;font-weight:bold;box-shadow:0 8px 22px #0005}
+#yes:hover{transform:translateY(-3px) scale(1.04)}
+#no{background:#ffffff12;color:#fff;border:1px solid #ffffff55;position:relative}
+#answer{display:none;margin-top:24px;color:#ffe1a4;font-size:22px;line-height:1.5}
+.small{font:11px Arial,sans-serif;letter-spacing:1px;color:#d9bd9a99;margin-top:28px}
+.heart{position:fixed;bottom:-30px;animation:float 6s linear forwards;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(max-width:420px){.card{padding:38px 20px}.message{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">Une invitation toute spéciale</div>
+  <div class="rose">🌹</div>
+  <h1>Dis oui…</h1>
+  <div class="name">Alexa</div>
+  <p class="message">J’aimerais t’inviter à partager un moment spécial avec moi, autour d’un dîner romantique. Une soirée pour savourer de bons instants, de belles conversations et créer un joli souvenir. ❤️</p>
+  <div class="details">
+    <div>📅 <strong>Mercredi 30 décembre 2026</strong></div>
+    <div>🍽️ <strong>Dîner romantique</strong></div>
+    <div>📍 <strong>Mannathan Area</strong></div>
+    <div>Rue Charbonnières, Delmas 33</div>
+  </div>
+  <div class="question">Alexa, me feras-tu ce plaisir ?</div>
+  <div class="buttons">
+    <button id="yes" onclick="accept()">Oui, avec plaisir ❤️</button>
+    <button id="no" onmouseenter="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">Non 🙈</button>
+  </div>
+  <div id="answer">Yesss ! 🥰 Alors, c’est un rendez-vous !<br>J’ai déjà hâte de partager cette soirée avec toi. ❤️</div>
+  <div class="small">UNE SOIRÉE • UN SOUVENIR • NOUS DEUX</div>
+</main>
+<script>
+function moveNo(){
+ const b=document.getElementById('no');
+ const maxX=Math.max(0,Math.min(130,window.innerWidth/2-90));
+ const x=(Math.random()*2-1)*maxX;
+ const y=(Math.random()*90)-45;
+ b.style.transform=`translate(${x}px,${y}px)`;
+}
+function accept(){
+ document.getElementById('answer').style.display='block';
+ document.querySelector('.question').textContent='Elle a dit OUI ! 💖';
+ document.getElementById('yes').textContent='À très bientôt, Alexa !';
+ document.getElementById('no').style.display='none';
+ for(let i=0;i<24;i++)setTimeout(makeHeart,i*90);
+}
+function makeHeart(){
+ const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','✨','🌹'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*22)+'px';h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(h);setTimeout(()=>h.remove(),8500);
+}
+</script>
+</body>
+</html>
